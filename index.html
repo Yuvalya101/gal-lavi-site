@@ -429,17 +429,17 @@ html[dir=ltr] .topnav{direction:ltr}
 .g-pill{border-radius:999px;aspect-ratio:16/10}
 @media(max-width:860px){.gbg figure{opacity:.12}.gbg .g-hm{display:none}}
 
-.arcx{position:relative;padding:calc(8vh + 70px) 20px 9vh;background:linear-gradient(180deg,#F7F3EA,#F1EBDF);overflow:hidden;color:#3A372D}
-.arcx-stage{position:relative;width:min(92vw,620px);margin:0 auto;aspect-ratio:600/520}
-.arcx-sun{position:absolute;left:50%;top:52%;width:62%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle at 40% 35%,#E3F1EE,#A8D3CC 70%);opacity:.75}
-.arcx-img{position:absolute;left:50%;bottom:12%;width:74%;translate:-50% 0;filter:drop-shadow(0 26px 22px rgba(58,55,45,.22));z-index:2;will-change:transform}
-.arcx-floor{position:absolute;left:50%;bottom:9%;width:52%;height:7%;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(58,55,45,.28),transparent 70%);z-index:1}
+.arcx{position:relative;padding:8vh 20px 9vh;background:linear-gradient(180deg,#F7F3EA,#F1EBDF);overflow:hidden;color:#3A372D}
+.arcx-stage{position:relative;width:min(92vw,620px);margin:0 auto;aspect-ratio:1/1}
+.arcx-sun{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle at 40% 35%,#E3F1EE,#A8D3CC 70%);opacity:.75}
+.arcx-img{position:absolute;left:50%;bottom:24%;width:72%;translate:-50% 0;filter:drop-shadow(0 26px 22px rgba(58,55,45,.22));z-index:2;will-change:transform}
+.arcx-floor{position:absolute;left:50%;bottom:21%;width:50%;height:7%;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(58,55,45,.28),transparent 70%);z-index:1}
 .arcx svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible}
-.arcx text{font-family:Heebo,sans-serif;font-weight:300;font-size:30px;fill:#3A372D}
-.arcx-sig{position:absolute;z-index:3;right:-4%;bottom:30%;display:flex;align-items:center;gap:12px;font-weight:300;font-size:17px;color:#3A372D}
+.arcx text{font-family:Heebo,sans-serif;font-weight:300;font-size:24px;fill:#3A372D}
+.arcx-sig{display:none;position:absolute;z-index:3;right:-6%;bottom:44%;display:flex;align-items:center;gap:12px;font-weight:300;font-size:17px;color:#3A372D}
 .arcx-sig::after{content:"";width:clamp(50px,10vw,120px);height:1px;background:#3A372D;opacity:.6}
-.arcx-lab{position:absolute;z-index:3;left:50%;bottom:0;translate:-50% 0;font-size:11px;font-weight:500;letter-spacing:.42em;color:#3F8C84;white-space:nowrap}
-@media(max-width:600px){.arcx text{font-size:34px}.arcx-sig{font-size:14px;right:0;bottom:22%}}
+.arcx-lab{position:absolute;z-index:3;left:50%;bottom:-4%;translate:-50% 0;font-size:11px;font-weight:500;letter-spacing:.42em;color:#3F8C84;white-space:nowrap}
+@media(max-width:600px){.arcx-sig{display:none!important}.arcx-lab{bottom:-9%!important}.arcx text{font-size:27px}.arcx-sig{font-size:14px;right:0;bottom:22%}}
 
 #p-about .creds{margin-top:20px;gap:10px}
 #p-about .creds span{padding:8px 16px 8px 14px;border-radius:999px;background:#E3F1EE;border:1px solid rgba(63,140,132,.35);color:#2F6F68;font-weight:700;font-size:15px;box-shadow:0 6px 14px -10px rgba(63,140,132,.6)}
@@ -564,8 +564,8 @@ html[dir=ltr] .topnav{direction:ltr}
     <div class="arcx-sun"></div>
     <div class="arcx-floor"></div>
     <img class="arcx-img" id="arcxImg" src="assets/sp/crossfit-cut.webp" alt="גל לביא מרימה מוט מעל הראש">
-    <svg viewBox="0 0 600 520" aria-hidden="true" class="arcxS">
-      <path id="arcxPath" d="M60,250 C60,-120 540,-120 540,250" fill="none"/>
+    <svg viewBox="0 0 600 600" aria-hidden="true" class="arcxS">
+      <path id="arcxPath" d="M25,300 A275,275 0 1 1 575,300 A275,275 0 1 1 25,300" fill="none"/>
       <text id="arcxT"></text>
     </svg>
     <div class="arcx-sig">גל לביא</div>
@@ -857,27 +857,24 @@ if(start==='en')set('en');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['about','packages','reviews','contact'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)})})();
 
-(()=>{const S=document.getElementById('arcx'),im=document.getElementById('arcxImg'),path=document.getElementById('arcxPath'),T=document.getElementById('arcxT');
+(()=>{const S=document.getElementById('arcx'),path=document.getElementById('arcxPath'),T=document.getElementById('arcxT');
 const TX={he:'לאורח חיים בריא, בקצב שמתאים לך',en:'A healthy lifestyle, at your own pace'};const NS='http://www.w3.org/2000/svg';
-let ch=[],ws=[],tot=0,L=path.getTotalLength(),sh=0;
-function build(){const en=document.documentElement.lang==='en';const str=TX[en?'en':'he'];T.textContent='';ch=[];ws=[];tot=0;
- const sp=1.5;
- for(const c of [...str]){const t=document.createElementNS(NS,'tspan');t.textContent=c===' '?' ':c;T.appendChild(t);}
- // measure each char with a temp text
- const m=document.createElementNS(NS,'text');m.setAttribute('class','arcxM');T.parentNode.appendChild(m);
- for(const c of [...str]){m.textContent=c===' '?' ':c;const w=m.getComputedTextLength()+sp;ws.push(w);tot+=w}
- m.remove();T.textContent='';
- for(const c of [...str]){const t=document.createElementNS(NS,'text');t.textContent=c===' '?' ':c;t.setAttribute('text-anchor','middle');T.parentNode.appendChild(t);ch.push(t)}
- T.dataset.rtl=en?'0':'1';place()}
-function place(){const rtl=T.dataset.rtl==='1';let s=(L-tot)/2+sh*L;
- ch.forEach((t,i)=>{const d=s+ws[i]/2;const dist=rtl?L-d:d;const p=path.getPointAtLength(Math.max(0,Math.min(L,dist)));const q=path.getPointAtLength(Math.max(0,Math.min(L,dist+1)));
-  const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;t.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+') rotate('+a.toFixed(1)+')');s+=ws[i]});}
-const f=()=>{const r=S.getBoundingClientRect();const p=Math.max(0,Math.min(1,1-(r.top+r.height/2)/innerHeight));im.style.transform='translateY('+((.5-p)*30).toFixed(1)+'px)'};
-let typed=false;const type=()=>{ch.forEach((t,i)=>{t.style.transition='opacity .35s ease '+(typed?0:i*0.06)+'s';t.style.opacity=typed||S.classList.contains('arcx-go')?'1':'0'})};
-new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&!S.classList.contains('arcx-go')){S.classList.add('arcx-go');type();setTimeout(()=>typed=true,ch.length*60+400)}}),{threshold:.35}).observe(S);
-const rebuild=()=>{S.querySelectorAll('svg text:not(#arcxT)').forEach(e=>e.remove());build();f();if(typeof type==='function')type()};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(rebuild);rebuild();
-document.addEventListener('langchange',rebuild);addEventListener('resize',rebuild);addEventListener('scroll',f,{passive:true});})();
+let ch=[],ws=[],L=path.getTotalLength(),rtl=true,rot=0;
+function build(){S.querySelectorAll('svg text:not(#arcxT)').forEach(e=>e.remove());const en=document.documentElement.lang==='en';rtl=!en;
+ const unit=[...(TX[en?'en':'he']+'  ·  ')];
+ const m=document.createElementNS(NS,'text');T.parentNode.appendChild(m);const uw=[];let ut=0;
+ for(const c of unit){m.textContent=c===' '?'\u00a0':c;const w=m.getComputedTextLength()+1.5;uw.push(w);ut+=w}m.remove();
+ const n=Math.max(1,Math.round(L/ut));let str=[];ws=[];let tot=0;for(let k=0;k<n;k++){str=str.concat(unit);ws=ws.concat(uw);tot+=ut}
+ const extra=(L-tot)/str.length;ws=ws.map(w=>w+extra);ch=[];
+ for(const c of str){const t=document.createElementNS(NS,'text');t.textContent=c===' '?' ':c;t.setAttribute('text-anchor','middle');T.parentNode.appendChild(t);ch.push(t)}place()}
+function place(){let s=0;ch.forEach((t,i)=>{const d=s+ws[i]/2;let dist=(rtl?L-d:d)+rot;dist=((dist%L)+L)%L;
+ const p=path.getPointAtLength(dist),q=path.getPointAtLength(Math.min(L,dist+1));const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+ t.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+') rotate('+a.toFixed(1)+')');s+=ws[i]})}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0,vis=true;
+new IntersectionObserver(e=>e.forEach(x=>vis=x.isIntersecting)).observe(S);
+function tick(ts){if(!still&&vis&&last){rot+=(ts-last)*L/45000*(rtl?-1:1);place()}last=ts;requestAnimationFrame(tick)}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);build();requestAnimationFrame(tick);
+document.addEventListener('langchange',build);addEventListener('resize',build);})();
 
 /* bg photos */
 (()=>{const C={
