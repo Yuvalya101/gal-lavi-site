@@ -445,7 +445,19 @@ html[dir=ltr] .topnav{direction:ltr}
 
 @media(max-width:380px){#p-about .creds span{font-size:9.4px;padding:4px 6px}#p-about .creds span::before{width:10px;height:10px}}
 
-#p-about #sport .lbl,#p-about #sport .bars{display:none}
+#p-about .show .lbl,#p-about .show .bars{display:none}
+
+#p-about .about.sport{padding:0}
+#p-about .top{max-width:540px}
+#p-about .out{margin-top:30px;padding-top:24px;border-top:1px solid rgba(63,140,132,.22)}
+#p-about .kick2{margin-bottom:10px}
+#p-about .out h3{font-size:clamp(22px,2vw,30px)}
+#p-about .lead2{margin-top:10px;font-size:15px;line-height:1.7}
+#p-about .feats{grid-template-columns:1fr 1fr;gap:8px;max-width:none;margin-top:16px}
+#p-about .feats li{padding:9px 12px;gap:10px;font-size:13.5px;border-radius:14px}
+#p-about .feats .ic{width:28px;height:28px}
+#p-about .show{width:min(100%,440px)}
+@media(max-width:860px){#p-about .show{order:0;width:80%}#p-about .feats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -480,7 +492,14 @@ html[dir=ltr] .topnav{direction:ltr}
 
 </div>
 <div id="p-about">
-<section class="about" id="about">
+<section class="about sport" id="about">
+  <div class="kbg" aria-hidden="true">
+    <figure class="kf kf1" style="margin:0"><img src="assets/sp/kite-jump-grey.webp" alt=""></figure>
+    <figure class="kf kf2" style="margin:0"><img src="assets/sp/kite-water.webp" alt="" style="object-position:55% 50%"></figure>
+    <figure class="kf kf3" style="margin:0"><img src="assets/sp/kite-jump-grey2.webp" alt=""></figure>
+    <figure class="kf kf4" style="margin:0"><img src="assets/sp/sup-lie.webp" alt=""></figure>
+  </div>
+
   <div class="wrap lay">
     <div class="top">
       <span class="kick rv">עליי</span>
@@ -493,34 +512,17 @@ html[dir=ltr] .topnav{direction:ltr}
         <li><b>איזון</b>בין עבודה, משפחה ומטרות</li>
         <li><b>הרגלים</b>שינויים קטנים שנשארים</li>
       </ul>
-    </div>
-    <div class="snake rv d2" id="snake">
-      <div class="st"><figure><img src="assets/sp/kite-blue.webp" alt="גל לביא בקפיצת קייט"></figure><p class="tx"><b>קייטסרפינג</b>פרזנטורית של REEDIN</p></div>
-      <div class="st"><figure><img src="assets/sp/crossfit.webp" alt="גל לביא באימון קרוספיט"></figure><p class="tx"><b>קרוספיט</b>מדריכת חדר כושר וקרוספיט</p></div>
-      <div class="st"><figure><img src="assets/sp/climb.webp" alt="גל לביא מטפסת על סלע"></figure><p class="tx"><b>טיפוס</b>כוח, ריכוז וסבלנות</p></div>
-      <div class="st"><figure><img src="assets/sp/sup-yoga.webp" alt="גל לביא באיזון על SUP"></figure><p class="tx"><b>SUP</b>איזון על המים</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sport" id="sport">
-  <div class="kbg" aria-hidden="true">
-    <figure class="kf kf1" style="margin:0"><img src="assets/sp/kite-jump-grey.webp" alt=""></figure>
-    <figure class="kf kf2" style="margin:0"><img src="assets/sp/kite-water.webp" alt="" style="object-position:55% 50%"></figure>
-    <figure class="kf kf3" style="margin:0"><img src="assets/sp/kite-jump-grey2.webp" alt=""></figure>
-    <figure class="kf kf4" style="margin:0"><img src="assets/sp/sup-lie.webp" alt=""></figure>
-  </div>
-  <div class="wrap lay">
-    <div class="top">
-      <span class="kick rv">מחוץ לקליניקה</span>
-      <h3 class="rv d1">חיה את מה<br><em>שאני מלמדת.</em></h3>
-      <p class="lead rv d2">ספורט הוא חלק מהיום־יום שלי: על המים, על המזרן ובחדר הכושר. משם מגיעה ההבנה איך תזונה נכונה נותנת כוח, ריכוז והתאוששות, ואיך בונים שגרה שאפשר באמת להתמיד בה.</p>
+      <div class="out">
+      <span class="kick kick2 rv d3">מחוץ לקליניקה</span>
+      <h3 class="rv d3">חיה את מה<br><em>שאני מלמדת.</em></h3>
+      <p class="lead lead2 rv d3">ספורט הוא חלק מהיום־יום שלי: על המים, על המזרן ובחדר הכושר. משם מגיעה ההבנה איך תזונה נכונה נותנת כוח, ריכוז והתאוששות, ואיך בונים שגרה שאפשר באמת להתמיד בה.</p>
       <ul class="feats">
         <li class="rv d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18c3 2 6 2 9 0s6-2 9 0"/><path d="M6 13C8 6 14 3 20 4c-1 6-6 9-12 9"/></svg></span><span>קייטסרפרית ו<b>פרזנטורית של REEDIN</b></span></li>
         <li class="rv d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></span><span>מתחרה לשעבר ב־<b>RFA</b></span></li>
         <li class="rv d4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10h18M9 10l-3 9M15 10l3 9"/><path d="M10 10c0-2 4-2 4 0"/></svg></span><span><b>חגורה שחורה</b> בלחימה משולבת</span></li>
         <li class="rv d5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span><span>מדריכת <b>חדר כושר וקרוספיט</b></span></li>
       </ul>
+      </div>
     </div>
     <div class="show rv d2" id="show">
       <div class="orb"></div><div class="ring"></div>
@@ -691,7 +693,7 @@ const SP=[
  ['assets/ab/running.webp','ריצה','50% 30%'],
  ['assets/sp/kite-grass.webp','פרזנטורית REEDIN','48% 40%'],
 ];
-const S=document.getElementById('sport'),fr=S.querySelector('#frame'),bars=S.querySelector('#bars'),lt=S.querySelector('#ltxt'),ln=S.querySelector('#lnum');
+const S=document.getElementById('about'),fr=S.querySelector('#frame'),bars=S.querySelector('#bars'),lt=S.querySelector('#ltxt'),ln=S.querySelector('#lnum');
 const DUR=3600;
 const imgs=SP.map(([src,t,pos],i)=>{const im=new Image();im.src=src;im.alt='גל לביא: '+t;im.style.objectPosition=pos;im.loading=i?'lazy':'eager';fr.appendChild(im);bars.appendChild(document.createElement('b'));return im});
 const bs=[...bars.children];let k=-1,tm;
